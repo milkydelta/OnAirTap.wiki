@@ -27,6 +27,8 @@ Known Quirks:
 ### v1.44.2
  - Loader tested: BSIPA
  - First tested: 2026-07-16 by milkydelta
+ - Known Quirks:
+   - Proper compositing requires a slight alteration in OBS.
 
 ## Open Brush
 Known Quirks:
@@ -48,6 +50,7 @@ Known Quirks:
  - Examined 2026-07-09 by milkydelta
  - Reasons:
     - Uses Camera Kit, not Unity SDK
+    - [Unity SDK was removed on 2026-02-25](https://steamdb.info/depot/890551/history/?changeid=M:2872407621191030182)
 
 ### Hotdogs, Horseshoes, and Hand Grenades
  - Loaders tested: BepInEx5, Melon

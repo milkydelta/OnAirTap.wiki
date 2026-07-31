@@ -8,7 +8,7 @@ There's three different ways to do compositing, based on if you're using just th
 ---
 This is the setup you'll probably be using. An extra camera is used to render the scene two additional times. The foreground texture can then be used as a premultiplied image, so that emissive (glowing) objects and fog will correctly appear in front of the model.
 
-There are some extra steps needed for limit the influence of the foreground, so that areas of the background not covered by your model don't experience doubled glow. That can be done either with an [Advanced Mask](https://github.com/FiniteSingularity/obs-advanced-masks) filter or some adjustments to blend modes.
+There are some extra steps needed to limit the influence of the foreground, so that areas of the background not covered by your model don't experience doubled glow. That can be done either with an [Advanced Mask](https://github.com/FiniteSingularity/obs-advanced-masks) filter or some adjustments to blend modes.
 
 **Uses Plugin, Uses Groups**<br>
 To composite this config:
