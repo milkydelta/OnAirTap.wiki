@@ -1,4 +1,4 @@
-Here are explanations of all config values
+Here are explanations of all config values. I've tried to give the options self-explanatory names, but there are some where the descriptions are required reading.
 
 BepInEx and MelonLoader split their configuration files into categories. The other loaders do not.
 
@@ -28,7 +28,7 @@ Should we render this pass?
     - BSIPA,Melon: [true/true/true]
     - Other: [true/true/false]
 
-### SpoutSend[BG/FG/OP]
+### SpoutSend[BG/FG/OP] - Removed in v1.1
 | Internal | BepInEx | BSIPA | OWML | Melon |
 | --- | --- | --- | --- | --- |
 | SpoutSendBG | SendBackground | ShouldSendBG | Send Background | SendBG |
@@ -46,7 +46,8 @@ Should this pass have an active spout sender?
 | --- | --- | --- | --- | --- |
 | BlankSpoutSenders | BlankSenders&#8203;OnRenderDispose | BlankSpout&#8203;OnRenderDispose | Blank Spout on Scene Change | BlankSenders&#8203;OnDispose |
 
-The class used for rendering implements IDisposable, and *can* be disposed at any point during the game. This is most commonly seen when a scene unloads. In the time before the new class loads, the spout feeds appear frozen. This setting mitigates that by drawing a fully blank (RGBA 0 0 0 0) texture to the open feeds.
+The object that controls rendering is often destroyed on a scene change. When that happens, the spout feeds are frozen until the next scene creates a new one. This option blanks the feeds after destruction, so there's no objects seemingly stuck in place 
+<!-- The class used for rendering implements IDisposable, and *can* be disposed at any point during the game. This is most commonly seen when a scene unloads. In the time before the new class loads, the spout feeds appear frozen. This setting mitigates that by drawing a fully blank (RGBA 0 0 0 0) texture to the open feeds. -->
  - Type: bool
  - Default Value:
     - BSIPA,OWML: false
@@ -59,7 +60,7 @@ The class used for rendering implements IDisposable, and *can* be disposed at an
 | LayerMaskFG | LayerMaskFG | LayerMaskFG | Layer Mask (FG) | LayerMaskFG |
 | LayerMaskOP | LayerMaskOP | LayerMaskOP | Layer Mask (Op) | LayerMaskOP |
 
-Overrides the [culling mask](https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Camera-cullingMask.html) of the camera for a given render pass. This is a 32-bit base 2 integer as a string, which is used for a bitmask.
+Overrides the [culling mask](https://docs.unity3d.com/6000.5/Documentation/ScriptReference/Camera-cullingMask.html) of the spectator camera for a given render pass. This is a 32-bit base 2 integer as a string, which is used for a bitmask.
  - Type: string
  - Length: 0 || 32
  - Accepted Characters: '0' || '1'
@@ -115,6 +116,7 @@ Sets the far clip distance of the spectator camera. Objects beyond this distance
 | ClipBehaviour | ClipBehaviour | ClipPlaneBehaviour | Clip Plane Behaviour | ClipBehaviour |
 
 Uhhhhh....
+
 On OWML, "Simple" means 0, and "Distance-based" means 1
  - Type: int
  - Default Value:

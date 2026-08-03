@@ -7,9 +7,9 @@ As such, Linux compatibility is a high priority. I've tried my best to find solu
 If the game has a native Linux version, don't use it. Switch to the Windows version of the game. In Steam, you can do that from Properties > Compatibility, by ticking the box and choosing a Proton version.
 
 To use the Spout feeds, you will need Spout2PW and obs-pwvideo by Hoshino Lina. Those are no longer actively developed, but they still work fine.
-You may want to set the `SPOUT2PW_INSTANCE` variable to something, so the video feed name doesn't change for each game.
+You may want to set the `SPOUT2PW_INSTANCE` variable to something, so your pipewire feeds have the same name across games.
 
-MemoryMappedFiles are a Windows feature. Wine has support, but that is contained to inside a wine instance. Communication across instances, to relay information between VNyan and the game, requires some additional code. OnAirTap has logic to use native Linux shared memory, but pulling the data out of LIVnyan's MMF requires a helper program. That's `mmf_vnyan`, which you can run by setting the `PROTON_REMOTE_DEBUG_CMD` environment variable when you run VNyan.
+If you're using a version of VRnyan before v2.1, a helper program is required to pull data out of the Wine instance and into native shared memory. Builds of that program are found in the assets of releases v0.5 and v0.3. Run it in the same Proton environment as your VNyan instance by setting the `PROTON_REMOTE_DEBUG_CMD` environment variable.
 
 The helper exe currently has no accessible stop mechanism, so you will have to end it yourself.
 
@@ -34,7 +34,7 @@ The mod itself is very runtime-agnostic. I did all of my development testing usi
 
 ## Issues
 
-Your Spout feeds can sometimes just die. I think this is a Spout2PW problem, since the buffer textures in Unity are still receiving updates. This used to be a problem on scene loads, back when `BlankSpoutSenders` was implemented differently, but it's usually now only a problem on resolution changes, since that causes a remake of the senders. It can also just happen out of the blue, though that is now less common.
+Your Spout feeds can sometimes just die. I think this is a Spout2PW problem, since the buffer textures in Unity are still receiving updates. This used to be a problem on scene loads, back when `BlankSpoutSenders` was implemented differently, but now it's usually only a problem on resolution changes, since that causes a remake of the senders. It can also just happen out of the blue, though that is somewhat uncommon.
 
 I cannot provide any information on when this will improve.
 
