@@ -1,0 +1,72 @@
+## Terminology
+
+In the images below, I have tried to name my sources in ways that provide additional information. The format for that is as follows.
+```
+Spout Source Name
+(Spout "Composite mode")
+{Any filters; or blending changes}
+```
+The spout plugin uses "Default" to describe straight alpha.
+
+## Configurations
+
+There's three different ways to do compositing, based on if you're using just the Optimised texture, the Foreground and Background textures, or all three.
+
+Most games use the FG/BG method. Some games, **like Beat Saber**, require the All3 method.
+
+### Just Optimised
+---
+If there are no emissive objects between you and the camera, this is the way to go. The Optimised texture has the RGB channels of a background texture, but with the Alpha channel of a foreground texture. It only adds one render, and is therefore quite efficient.
+
+The OBS layout for compositing Optimised configs is very simple.
+
+<img width="338" height="92" alt="CompOP1" src="https://github.com/user-attachments/assets/6d2dfc00-52f8-4f96-b352-d83b6601d2d7" />
+
+
+That's it. You don't even need any filters.
+
+### Foreground/Background
+---
+This is the setup you'll probably be using. An extra camera is used to render the scene two additional times. The foreground texture can then be used as a premultiplied image, so that emissive (glowing) objects and fog will correctly appear in front of the model.
+
+There are some extra steps needed to limit the influence of the foreground, so that areas of the background not covered by your model don't experience doubled glow. That can be done either with an [Advanced Mask](https://github.com/FiniteSingularity/obs-advanced-masks) filter or some adjustments to blend modes.
+
+**Uses Plugin, Uses Groups**<br>
+To composite this config:
+
+<img width="368" height="115" alt="CompFGBG1" src="https://github.com/user-attachments/assets/caa1432c-e178-47af-9473-2a4705eb9935" />
+
+
+**Uses Plugin, No Groups**<br>
+To composite this config:
+
+<img width="464" height="107" alt="CompFGBG2" src="https://github.com/user-attachments/assets/3d961077-ae27-4eed-8bb6-02e0302d1c4a" />
+
+
+**No Plugin, No Groups**<br>
+To composite this config:
+
+<img width="368" height="115" alt="CompFGBG3" src="https://github.com/user-attachments/assets/3c26ba82-ac45-4daa-bfd0-d6272677a544" />
+<br><sub>I forgot to put the alpha mode in that image. If I remember right, the FG sources were premultiplied</sub>
+
+
+### All three
+---
+This config is not very efficient. You're rendering the active scene three extra times. Avoid, if you can.
+
+In Beat Saber, the alpha channel is overwritten during post-processing. For reasons unknown, Beat Saber is missing the code needed to save and re-apply the original alpha channel at the end of the frame, so our Foreground render does not not produce a usable premultiplied texture. Luckily, the Optimised texture still works as intended, and can be used to fix the problem.
+
+To composite this config:
+
+<img width="464" height="107" alt="CompALL1" src="https://github.com/user-attachments/assets/dde189ac-200d-4e1d-a1e3-4c7cfab73fac" />
+
+
+You only need a single filter here. The Foreground source must be masked to the Alpha channel of the VNyan source, so that foreground objects don't have double-strength glow.
+
+My settings for that mask are this:
+
+<img width="578" height="338" alt="AdvMask" src="https://github.com/user-attachments/assets/26545fbd-cd22-48fb-88dc-ac1c726df613" />
+
+#### urpbroken
+For some versions of some games, just the setup above is still not enough.
+Instead of a Straight Optimised source, you need an Opaque Foreground source masked to the alpha channel of a Straight Optimised source.
