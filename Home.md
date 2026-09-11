@@ -40,7 +40,7 @@ OBS seems to prefer straight alpha. OBS' plugin API gives direct enough control 
 I've seen this with an empty shaderfilter, the render delay filter, and colour correction.
 
 If you _**need**_ to apply a filter to a premultiplied source, either find a way to apply it to a group further up, or separate the source into two with different blend modes.
-<br>
+<br><br>
 </details>
 
 There are two pathways available for compositing: Shaders and Manual.
