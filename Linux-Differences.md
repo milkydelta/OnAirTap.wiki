@@ -19,7 +19,7 @@ Pipewire Video sources can only be premultiplied. It is assumed that the feed al
 
 #### For Default/Straight:
 
-As stated in [Compositing](/milkydelta/OnAirTap/wiki/Compositing#notes-on-premultiplication), most filters will reset the source back to straight alpha. I personally use an empty shaderfilter, but you can use a Colour Correction filter on default settings.
+As stated in [notes on premultiplication](/milkydelta/OnAirTap/wiki#notes-on-premultiplication), most filters will reset the source back to straight alpha. I personally use an empty shaderfilter, but you can use a Colour Correction filter on default settings.
 
 #### For Opaque/Ignore:
 
@@ -31,6 +31,8 @@ Groups cannot be nested, though. If you need to put your source inside a group, 
 The mod itself is very runtime-agnostic. I did all of my development testing using Monado's simulated QWERTY driver. Open Brush's non-VR mode demonstrates that you don't even need a VR runtime open for this to work. However, Monado is not currently usable as part of any **useful** OnAirTap setup. At time of writing (2026-07-31), VNyan's VR tracking can only work under SteamVR. This is because OpenComposite and xrizer do not support OpenVR's "Overlay" application type.
 
 [There is ongoing work that may improve this situation.](https://github.com/Supreeeme/xrizer/issues/380)
+
+This guidance does not apply when using a physical camera.
 
 ## Issues
 

@@ -30,7 +30,7 @@ At that point, the in-game camera will begin rendering, and Spout texture feeds 
 You can then get started with Compositing.
 
 <details>
-<summary><b>Notes on premultiplication</b></summary>
+<summary><h4>Notes on premultiplication</h4></summary><br>
 
 If you don't know what premultiplication is, watch [this video](https://www.youtube.com/watch?v=XobSAXZaKJ8).
 It's about compositing in general, but does explain premultiplication, as part of that.
